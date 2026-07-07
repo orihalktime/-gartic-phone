@@ -1,0 +1,17 @@
+{
+    "name": "Гартик Фон",
+    "short_name": "Гартик",
+    "description": "Испорченный телефон — текстовый режим",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#1A1A2E",
+    "theme_color": "#6C63FF",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "assets/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}

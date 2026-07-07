@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Гартик Фон</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ЭКРАН 1: МЕНЮ -->
+    <div id="screen-menu" class="screen active">
+        <div class="menu-container">
+            <div class="logo">
+                <h1>Гартик</h1>
+                <h2>Фон</h2>
+            </div>
+            <p class="subtitle">Испорченный телефон</p>
+            <div class="menu-buttons">
+                <button id="btn-create" class="btn btn-primary btn-large">Создать игру</button>
+                <button id="btn-join" class="btn btn-secondary btn-large">Войти по коду</button>
+            </div>
+            <div class="player-name-section">
+                <label for="input-name">Ваше имя:</label>
+                <input type="text" id="input-name" placeholder="Введите имя..." maxlength="20">
+            </div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН 2: ЛОББИ -->
+    <div id="screen-lobby" class="screen">
+        <div class="lobby-container">
+            <div class="room-info">
+                <h2>Код комнаты:</h2>
+                <div id="room-code" class="room-code">----</div>
+                <button id="btn-copy-code" class="btn btn-small">Копировать</button>
+            </div>
+            <div class="players-list">
+                <h3>Игроки:</h3>
+                <ul id="players-list"></ul>
+            </div>
+            <div class="lobby-settings" id="lobby-settings" style="display:none;">
+                <label>Количество раундов:</label>
+                <div class="round-selector">
+                    <button class="btn btn-round" data-rounds="2">2</button>
+                    <button class="btn btn-round active" data-rounds="3">3</button>
+                    <button class="btn btn-round" data-rounds="4">4</button>
+                    <button class="btn btn-round" data-rounds="5">5</button>
+                </div>
+            </div>
+            <button id="btn-start" class="btn btn-primary btn-large" style="display:none;">Начать игру</button>
+            <div class="waiting-text" id="waiting-text">Ожидание игроков...</div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН 3: ВВОД ПРЕДЛОЖЕНИЯ -->
+    <div id="screen-input" class="screen">
+        <div class="input-container">
+            <div class="round-info">
+                <span id="round-label">Раунд 1</span>
+                <span id="timer" class="timer">60</span>
+            </div>
+            <div class="prompt-area" id="prompt-area">
+                <p id="prompt-text">Напишите своё предложение:</p>
+            </div>
+            <textarea id="input-sentence" placeholder="Введите предложение..." maxlength="200"></textarea>
+            <div class="char-count"><span id="char-count">0</span>/200</div>
+            <button id="btn-submit" class="btn btn-primary btn-large">Отправить</button>
+            <div class="waiting-others" id="waiting-others" style="display:none;">
+                <div class="spinner"></div>
+                <p>Ожидание других игроков...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН 4: ИСТОРИЯ (ЦЕПОЧКА) -->
+    <div id="screen-history" class="screen">
+        <div class="history-container">
+            <h2>Цепочка преобразований</h2>
+            <div id="history-chain" class="history-chain"></div>
+            <button id="btn-back-menu" class="btn btn-secondary">В главное меню</button>
+        </div>
+    </div>
+
+    <!-- Оверлей статуса подключения -->
+    <div id="connection-overlay" class="overlay" style="display:none;">
+        <div class="overlay-content">
+            <div class="spinner"></div>
+            <p id="connection-status">Подключение...</p>
+        </div>
+    </div>
+
+    <!-- Оверлей ошибки -->
+    <div id="error-overlay" class="overlay" style="display:none;">
+        <div class="overlay-content error">
+            <p id="error-message">Произошла ошибка</p>
+            <button id="btn-error-ok" class="btn btn-primary">OK</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script src="js/network.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
